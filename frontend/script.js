@@ -1122,7 +1122,7 @@ window.startTextLevel=function(taskData) {
 
 // Обработка текста
 window.formatDisplayText = function(str) {
-    return String(str == null ? '' : str).replace(/ /g, '_');
+    return String(str == null ? '' : str).replace(/ /g, '•');
 };
 
 function updateDisplay() {
