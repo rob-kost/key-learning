@@ -1119,18 +1119,27 @@ window.startTextLevel=function(taskData) {
         }
 
         // Функция обновления правильного текста
+
+// Обработка текста
+window.formatDisplayText = function(str) {
+    return String(str == null ? '' : str).replace(/ /g, '_');
+};
+
 function updateDisplay() {
-            if (finished) return;
-            const typed = targetText.substring(0, currentIndex);
-            display.textContent = typed;   // чёрный цвет задан ниже
-		adjustFontSize(display);
-        }
+    if (finished) return;
+    const typed = targetText.substring(0, currentIndex);
+    display.textContent = formatDisplayText(typed);
+    adjustFontSize(display);
+}
 
         // Показать ошибочный символ красным на 0.3 секунды
 function showErrorChar(char) {
     const typed = targetText.substring(0, currentIndex);
     if (errorTimer) clearTimeout(errorTimer);
-    const typedWithSpaces = typed.replace(/ /g, '&nbsp;');
+
+    const typedWithSpaces = formatDisplayText(typed);
+    const shownChar = char === ' ' ? '_' : char;
+
     // Оборачиваем в div, чтобы flex‑контейнер не разбивал на отдельные элементы
     display.innerHTML = '<div style="text-align:center;width:100%">' +
         typedWithSpaces +
@@ -1171,18 +1180,18 @@ function onKeyDown(event) {
                 updateDisplay();
 
                 if (currentIndex === targetText.length) {
-                   finished = true;
-// Показываем набранный текст с зелёным цветом
-setDisplayColor('#4caf50');
-display.textContent = targetText;
-adjustFontSize(display);
-// Удаляем обработчик и завершаем через 1 сек
-document.removeEventListener('keydown', onKeyDown);
-textKeyDownHandler = null;
-setTimeout(() => {
-    activeTutorialContent = null;
-    resolve();
-}, 1000);
+                    finished = true;
+                    // Показываем набранный текст с зелёным цветом
+                    setDisplayColor('#4caf50');
+                    display.textContent = formatDisplayText(targetText);
+                    adjustFontSize(display);
+                    // Удаляем обработчик и завершаем через 1 сек
+                    document.removeEventListener('keydown', onKeyDown);
+                    textKeyDownHandler = null;
+                    setTimeout(() => {
+                        activeTutorialContent = null;
+                        resolve();
+                    }, 1000);
                 }
             } else {
                 // Неправильный символ
