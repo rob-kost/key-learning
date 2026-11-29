@@ -93,7 +93,7 @@ skipBtn1.addEventListener('click', () => {
 }
 
 window.renderHomePage=function() {
-	const data = window.blocksData || [];
+    const data = window.blocksData || [];
 
      const blockListHTML = data.length
        ? data.map((b, i) => `<h3 data-block-id="${b.id}" style="cursor:pointer; color:#81b4e3;">${i+1}. ${b.name}</h3>`).join('')
@@ -134,7 +134,7 @@ window.getLevelName = function(levelId) {
 
     let currentBlockIndex = 0;
 window.currentBlockIndex = currentBlockIndex;
-	let activeHelpContent = null;
+    let activeHelpContent = null;
     let textKeyDownHandler = null;
     let hkKeyDownHandler = null;
     let hkKeyUpHandler = null;
@@ -323,8 +323,8 @@ window.showNotification=function(message) {
 
 
 window.showTutorialModal=function(content, onClose, title = 'Туториал') {
-	const modalTitle = document.getElementById('modalTitle');
-	const modalHeader = document.querySelector('.modal-header');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalHeader = document.querySelector('.modal-header');
 if (modalHeader) {
     modalHeader.classList.toggle('help-header', title === 'Справка');
 }
@@ -387,13 +387,13 @@ if (restartBtn) restartBtn.style.display = 'none';
     const sp = document.getElementById('staticPage');
     if (sp) {
         sp.innerHTML = `<h2>${title}</h2>${contentHTML}`;
-	sp.style.display = '';
+    sp.style.display = '';
     }
 }
 
 
 window.hideStaticPage=function() {
-	if (restartBtn) restartBtn.style.display = 'none';
+    if (restartBtn) restartBtn.style.display = 'none';
     const main = document.querySelector('.main-content');
     if (main) main.classList.remove('static-mode');
     const sp = document.getElementById('staticPage');
@@ -421,7 +421,7 @@ window.showBlockPage=function(block) {
     const btnHTML = firstAvailable
         ? `<button id="startBlockBtn" class="block-start-btn">Начать первый уровень</button>`
         : '<p style="color:#f44336;">Сначала пройдите предыдущий блок</p>';
-		    sp.style.display = '';
+            sp.style.display = '';
     try {
         const desc = typeof block.description === 'string' ? block.description : '';
         sp.innerHTML = marked.parse(desc) + btnHTML;
@@ -484,7 +484,7 @@ window.isLevelAvailable = function(blocks, blockIndex, levelIndex, block) {
 };
 
 window.buildMenu=function(blocks) {
-	window.blocksData = blocks;
+    window.blocksData = blocks;
         const menuRoot = document.getElementById('menuRoot');
         if (!menuRoot) return;
 
@@ -519,7 +519,7 @@ window.buildMenu=function(blocks) {
 
             // Клик по уровню
 if (levelItem && !toggle) {
-	if (levelItem.classList.contains('disabled')) {
+    if (levelItem.classList.contains('disabled')) {
         showNotification('Этот уровень пока недоступен');
         return;
     }
@@ -531,7 +531,7 @@ if (levelItem && !toggle) {
     }
     hideStaticPage();
     startLevelSequence(levelId);
-	saveProgress(levelId, 0);
+    saveProgress(levelId, 0);
     return;
 }
 
@@ -583,7 +583,7 @@ if (menuItem && menuItem.classList.contains('home-item')) {
         } else {
             renderHomePage();
         }
-	const restartLevel = sessionStorage.getItem('restartLevel');
+    const restartLevel = sessionStorage.getItem('restartLevel');
 if (restartLevel) {
     sessionStorage.removeItem('restartLevel');
     hideStaticPage();
@@ -616,15 +616,15 @@ window.advanceToNextBlock=function() {
         const nextBlock = window.blocksData[nextIndex];
         showBlockPage(nextBlock);
     } else {
-	clearProgress()
+    clearProgress()
         showStaticPage('🎉 Поздравляем!', '<p>Вы прошли все блоки!</p>');
     }
 }
 
     // ========== ЗАПУСК ПОСЛЕДОВАТЕЛЬНОСТИ БЛОКА ==========
     async function startLevelSequence(levelId, startSubtaskIndex = 0) {
-	hideStaticPage();
-	currentLevelId = levelId;
+    hideStaticPage();
+    currentLevelId = levelId;
 restartBtn.style.display = 'flex'; // показать кнопку
 if (skipBtn1) skipBtn1.style.display = 'flex';
         const data = window.blocksData || blocksData;
@@ -667,7 +667,7 @@ activeHelpContent = levelData.help || null;
             await startLevel(task);
             currentTaskIndex++;
             updateNextTasks();
-		saveProgress(levelId, currentTaskIndex);
+        saveProgress(levelId, currentTaskIndex);
         }
 
        // Все подзадачи уровня пройдены
@@ -724,7 +724,7 @@ nextTaskElements.forEach(el => el.textContent = '');
 
     // ========== ЗАПУСК ОДНОГО УРОВНЯ ==========
 window.startLevel=function(taskData) {
-	const prefix = currentLevelName ? `[${currentLevelName}] ` : '';
+    const prefix = currentLevelName ? `[${currentLevelName}] ` : '';
     if (taskData.solutionType === 'HOTKEY') {
         if (taskData.description && taskData.description.trim() !== '') {
             taskTextEl.textContent = taskData.description;
@@ -796,7 +796,7 @@ window.startHKLevel=function(taskData) {
             display.style.color = '';
 
             const steps = [...taskData.combination];
-	const isCtrlKey = (key) => key === 'Ctrl' || key === 'Control';
+    const isCtrlKey = (key) => key === 'Ctrl' || key === 'Control';
 const isShiftKey = (key) => key === 'Shift';
 const isEscKey = (key) => key === 'Esc' || key === 'Escape';
 
@@ -804,7 +804,7 @@ const sequentialMode = steps.some(step => UNTRACKED_KEYS.includes(step.key)) ||
     (steps.some(step => isCtrlKey(step.key)) && steps.some(step => step.key === 'W' || step.key === 'w')) ||
     (steps.some(step => isCtrlKey(step.key)) && steps.some(step => step.key === 'T' || step.key === 't')) ||
     (steps.some(step => isCtrlKey(step.key)) && steps.some(step => isShiftKey(step.key)) && steps.some(step => isEscKey(step.key)));
-	if (sequentialMode) {
+    if (sequentialMode) {
     taskTextEl.textContent += ' (вводите клавиши по одной)';
 }
             let currentStep = 0;
@@ -948,8 +948,8 @@ const expectedId = getExpectedIdentifier(expected.key);
                     currentStep++;
                     if (currentStep === steps.length) {
                         finished = true;
-			render();
-			if (hkKeyDownHandler) document.removeEventListener('keydown', hkKeyDownHandler);
+            render();
+            if (hkKeyDownHandler) document.removeEventListener('keydown', hkKeyDownHandler);
                     if (hkKeyUpHandler) document.removeEventListener('keyup', hkKeyUpHandler);
                     hkKeyDownHandler = null;
                     hkKeyUpHandler = null;
@@ -968,10 +968,10 @@ const expectedId = getExpectedIdentifier(expected.key);
 
 function onKeyUp(event) {
                 if (event.repeat || finished) return;
-		if (sequentialMode) return;	
+        if (sequentialMode) return; 
 
                 const id = getKeyIdentifier(event);       // идентификатор отпущенной клавиши
-    pressedKeys.delete(id);	
+    pressedKeys.delete(id); 
 
                 if (pressedKeys.size === 0) {
                     currentStep = 0;
@@ -985,7 +985,7 @@ function onKeyUp(event) {
                     let rollbackNeeded = false;
                     let rollbackTo = 0;
                     for (let i = 0; i < currentStep; i++) {
-			 const neededId = getExpectedIdentifier(steps[i].key);
+             const neededId = getExpectedIdentifier(steps[i].key);
                         if (id === neededId) {
                             rollbackNeeded = true;
                             rollbackTo = i;
@@ -1123,7 +1123,7 @@ function updateDisplay() {
             if (finished) return;
             const typed = targetText.substring(0, currentIndex);
             display.textContent = typed;   // чёрный цвет задан ниже
-		adjustFontSize(display);
+        adjustFontSize(display);
         }
 
         // Показать ошибочный символ красным на 0.3 секунды
@@ -1172,17 +1172,17 @@ function onKeyDown(event) {
 
                 if (currentIndex === targetText.length) {
                    finished = true;
-                    // Показываем набранный текст с зелёным цветом
-                    setDisplayColor('#4caf50');
-                    display.textContent = targetText;
-                    adjustFontSize(display);
-                    // Удаляем обработчик и завершаем через 1 сек
-                    document.removeEventListener('keydown', onKeyDown);
-                    textKeyDownHandler = null;
-                    setTimeout(() => {
-                        activeTutorialContent = null;
-                        resolve();
-                    }, 1000);
+// Показываем набранный текст с зелёным цветом
+setDisplayColor('#4caf50');
+display.textContent = targetText;
+adjustFontSize(display);
+// Удаляем обработчик и завершаем через 1 сек
+document.removeEventListener('keydown', onKeyDown);
+textKeyDownHandler = null;
+setTimeout(() => {
+    activeTutorialContent = null;
+    resolve();
+}, 1000);
                 }
             } else {
                 // Неправильный символ
